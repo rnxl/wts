@@ -1,0 +1,377 @@
+Read the attached website audit and developer action plan.
+
+Implement every applicable fix in priority order, starting with P0.
+
+Requirements:
+- Preserve the existing branding and functionality.
+- Fix shared templates globally where possible.
+- Preserve existing URLs and SEO equity.
+- Do not fabricate credentials, pricing, reviews or project details.
+- Verify each fix against its acceptance criteria.
+- Test desktop and mobile layouts.
+- Run accessibility and performance tests.
+- Work in staging and create a backup before changes.
+- Do not deploy to production without my approval.
+
+Continue until every task is completed or genuinely blocked.
+
+Return a checklist showing completed fixes, changed files,
+verification results and remaining blockers.
+
+============================================================================
+
+WICHITA TREE SERVICE | DEVELOPER ACTION PLAN
+https://wichita-treeservice.com/
+Based on the December 29, 2026 audit of 28 public pages.
+
+18 tasks | 43-82 developer hours including final checks
+Start with tasks 01-03. Run task 18 before release, even if other work waits.
+Mark each task [x] after verification.
+
+Estimates assume CMS access, staging and approved content. They exclude new
+photography, approval delays, analytics setup and major performance work.
+Expected impacts are estimates. Confirm findings against the current site.
+
+============================================================================
+P0 | Immediate fixes (6-11 hours)
+============================================================================
+
+[ ] WTS-01  Remove rating filters  (2-4 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/review/
+  https://wichita-treeservice.com/review2/
+  https://wichita-treeservice.com/review3/
+
+  Finding  Stars 1–4 link to private feedback. Star 5 goes to Google or Yelp.
+  Fix  Remove the star selector and score-based redirects. On each Google page
+    show the verified location beside a direct review link and a separate private
+    contact link. On Yelp replace the composer with a neutral profile link. Keep
+    old URLs working.
+  Impact  High • Equal access to public reviews and less platform-policy risk.
+  Verify  Open all three pages with no parameters and with rating=1 through 5,
+    including #feedback. Confirm the public destination stays available regardless
+    of score. Check both Google locations with the owner. Do not post.
+
+[ ] WTS-02  Underline inline links  (3-5 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/wood-recycling-wichita-ks/
+  https://wichita-treeservice.com/storm-damage-tree-service-wichita-ks/
+  https://wichita-treeservice.com/photos-of-tree-trimming-wichita-ks/
+  https://wichita-treeservice.com/tree-service-wichita-ks/
+  https://wichita-treeservice.com/commercial-municipal-tree-care-wichita-ks/
+  https://wichita-treeservice.com/grapple-truck-debris-hauling-wichita-ks/
+  https://wichita-treeservice.com/disaster-relief-storm-debris-removal/
+  https://wichita-treeservice.com/utility-vegetation-management-wichita-ks/
+  https://wichita-treeservice.com/land-clearing-wichita-ks/
+  https://wichita-treeservice.com/contact-us/
+  https://wichita-treeservice.com/firewood-wichita-ks/
+  https://wichita-treeservice.com/stump-grinding-wichita-ks/
+  https://wichita-treeservice.com/plant-health-care-wichita-kansas/
+  https://wichita-treeservice.com/tree-service-photos-wichita-ks/
+  https://wichita-treeservice.com/arborists-wichita-ks/
+  https://wichita-treeservice.com/tree-removal/
+  https://wichita-treeservice.com/tree-trimming-wichita-ks/
+  https://wichita-treeservice.com/tree-services-wichita-ks/
+
+  Finding  70 link-in-text-block flags across 18 URLs.
+  Fix  In shared content styles, underline inline text anchors at rest and on
+    visit. Use text-underline-offset: .15em. Exclude buttons and navigation.
+    Remove local overrides and preserve visible keyboard focus.
+  Impact  High • Readers can identify links without relying on color.
+  Verify  Run axe on the 18 listed pages at 390 px. Require zero
+    link-in-text-block flags. Tab through body and email links and inspect visited
+    states.
+
+[ ] WTS-03  Fix gallery contrast  (1-2 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/tree-service-photos-wichita-ks/
+
+  Finding  Three color-contrast flags. One link used #5ee44f on white at 1.65:1.
+  Fix  Override the gallery intro link color with #205248 on white for normal,
+    visited, hover and focus states. Keep underlines from task 02.
+  Impact  High • Makes links readable on the white background.
+  Verify  Inspect removal, trimming and grinding links in every state. Measure at
+    least 4.5:1 against white and rerun axe for zero color-contrast flags.
+
+============================================================================
+P1 | High priority (12-26 hours)
+============================================================================
+
+[ ] WTS-04  Name image links  (1-2 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/tree-service-wichita-ks/
+  https://wichita-treeservice.com/plant-health-care-wichita-kansas/
+
+  Finding  Two unnamed focusable links to JPG files.
+  Fix  Find anchors ending in 20241002_153725.jpg and 20230912_103253-rotated.jpg.
+    Give each an accessible name describing the actual photo and action, or unwrap
+    the image if it should not open.
+  Impact  High • Screen reader users can identify each destination.
+  Verify  Tab to each image. Confirm a descriptive spoken link name and working
+    destination, or no tab stop for a static image. Require zero link-name flags.
+
+[ ] WTS-05  Preserve requested service  (4-8 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/contact-us/
+  https://wichita-treeservice.com/storm-damage-tree-service-wichita-ks/
+  https://wichita-treeservice.com/demolition-wichita-ks/
+  https://wichita-treeservice.com/disaster-relief-storm-debris-removal/
+  https://wichita-treeservice.com/utility-vegetation-management-wichita-ks/
+  https://wichita-treeservice.com/firewood-wichita-ks/
+  https://wichita-treeservice.com/mulch-sales-wichita-ks/
+  https://wichita-treeservice.com/wood-recycling-wichita-ks/
+  https://wichita-treeservice.com/tree-services-wichita-ks/
+
+  Finding  The generic list omits several services. Five source pages pass
+    wts_service values.
+  Fix  Add missing options to both estimate forms and server validation. Map
+    emergency to Storm damage, demolition to Demolition, disaster to Disaster
+    relief, utility to Utility vegetation management and firewood to Firewood. Add
+    mulch and recycling choices. Preserve edits on errors.
+  Impact  High • Fewer ambiguous requests and less manual sorting.
+  Verify  On staging follow every source CTA. Check dialog and direct contact URL,
+    including invalid values. Send synthetic requests to a test inbox. Verify
+    selected service in received records and after a validation error.
+
+[ ] WTS-06  Move urgent guidance up  (1-2 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/storm-damage-tree-service-wichita-ks/
+  https://wichita-treeservice.com/contact-us/
+
+  Finding  Storm estimate actions precede the hazard notice.
+  Fix  Place the existing hazard guidance before estimate actions on Storm
+    Response. Keep the telephone link adjacent to availability text. Preserve the
+    Contact warning above the form.
+  Impact  High • Urgent visitors encounter guidance before the quote path.
+  Verify  At 320 and 390 px check visual and reading order, verify the telephone
+    link destination, and confirm the notice stays readable at 200% zoom.
+
+[ ] WTS-07  Confirm employee page access  (1-4 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/employee-equipment-rental-rates/
+
+  Finding  Employee rates are public and in the sitemap. Intended visibility is
+    unknown.
+  Fix  Ask the owner to choose. Internal only: use existing employee
+    authentication, exclude from public caches, navigation and sitemap, and purge
+    cached copies. Public: retain access and label title and description as
+    employee-only rates.
+  Impact  Conditional • Avoids exposing internal pricing or confusing customers.
+  Verify  Internal: signed-out requests must never contain rates, including cached
+    HTML. Verify employee access and sitemap removal. Public: check the approved
+    snippet and signed-out page.
+
+[ ] WTS-08  Repair archive captions  (1-2 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/photos-of-tree-trimming-wichita-ks/
+
+  Finding  An insurance joke, a winter typo and a service-like title appear in the
+    archive.
+  Fix  Change the title to Early Tree Trimming Photos | Wichita Tree Service.
+    Replace the insurance joke and incorrect wording with factual descriptions.
+    Link to current pruning services.
+  Impact  Medium • Clearer search intent and a more professional first impression.
+  Verify  Review every caption against its image. Search rendered text for the old
+    phrases. Confirm the pruning link reaches the current page.
+
+[ ] WTS-09  Standardize mobile header  (4-8 hours)
+----------------------------------------------------------------------------
+  Scope  All 28 pages in the URL list at the end.
+
+  Finding  Home and Removal show the menu on opposite sides. Some inline price
+    links are 17 px tall. No axe target-size flags.
+  Fix  Use one menu position and consistent focus order. Aim for 44 × 44 px hit
+    areas on standalone controls. Test replacing the header review button with
+    Call while retaining footer reviews. Leave inline links in normal text flow.
+  Impact  Test • Easier navigation and potentially more qualified contacts.
+  Verify  At 320, 390, 768 and 1440 px check menu, carousel, dialog close and
+    badge overlap. Verify keyboard return on close. Compare qualified leads per
+    mobile visit before rolling out the CTA test.
+
+============================================================================
+P2 | Improvements (19-34 hours)
+============================================================================
+
+[ ] WTS-10  Profile page speed first  (3-5 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/
+  https://wichita-treeservice.com/tree-service-photos-wichita-ks/
+  https://wichita-treeservice.com/contact-us/
+
+  Finding  Decoded HTML was 293 KiB on Home and 372 KiB on Photos. No field speed
+    baseline.
+  Fix  Run three cold mobile Lighthouse tests per URL. Save median results and a
+    waterfall. Identify the largest visible element. If media dominates, trial
+    responsive sources and defer only offscreen images. Scope larger changes
+    separately.
+  Impact  Diagnostic • Identifies whether media, scripts or server latency deserve
+    work.
+  Verify  Compare three identical post-change runs. Check image loading and layout
+    on scroll. Record LCP, CLS and blocking time. Check field INP separately if
+    available.
+
+[ ] WTS-11  Simplify service headings  (2-4 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/land-clearing-wichita-ks/
+  https://wichita-treeservice.com/plant-health-care-wichita-kansas/
+  https://wichita-treeservice.com/arborists-wichita-ks/
+
+  Finding  Land Clearing and Plant Health repeat introductory labels. Arborist
+    credentials appear separately.
+  Fix  Keep a single descriptive H1 on each service page. Replace repetition with
+    a verified acreage and finish example on Clearing and a symptom, assessment
+    and outcome on Plant Health. Link the actual reviewer to the team profile.
+  Impact  Medium • Faster scanning and clearer expert attribution.
+  Verify  Check the heading outline, service links and reviewer approval. Confirm
+    every quantity and outcome against a job record.
+
+[ ] WTS-12  Make pricing easy to cite  (4-7 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/
+  https://wichita-treeservice.com/tree-removal/
+  https://wichita-treeservice.com/tree-trimming-wichita-ks/
+  https://wichita-treeservice.com/stump-grinding-wichita-ks/
+  https://wichita-treeservice.com/arborists-wichita-ks/
+
+  Finding  Removal and trimming figures cover 146 and 131 invoices. Service
+    JSON-LD appears on three pages.
+  Fix  Place the date range, sample, median and exclusions together under each
+    price question. Keep stump data separate. Add a redacted worked estimate
+    showing cleanup and optional charges. Reuse one verified provider identifier
+    in Service markup.
+  Impact  Medium • Easier comparison and more precise answers for search and AI
+    tools.
+  Verify  Reconcile 146 + 131 = 277 and medians of $1,288 and $850 against source
+    records. Validate JSON-LD and visible facts. Track citations monthly for the
+    same Wichita pricing questions.
+
+[ ] WTS-13  Answer buying questions  (3-5 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/wood-recycling-wichita-ks/
+  https://wichita-treeservice.com/mulch-sales-wichita-ks/
+  https://wichita-treeservice.com/firewood-wichita-ks/
+  https://wichita-treeservice.com/stump-grinding-wichita-ks/
+
+  Finding  Recycling requires a call. Mulch pricing depends on supply. Firewood
+    starts at $150 per rick. Stumps require access measurements.
+  Fix  Add a call-first load checklist, dated mulch units and minimums, a
+    same-quantity pickup vs delivery example, and a gate-width diagram beside the
+    stump quote action. Assign an update owner.
+  Impact  Medium • Better prepared inquiries and fewer clarification calls.
+  Verify  Have office staff verify terms and totals. On mobile ask a tester to
+    find arrival rules, order units, delivery cost and the narrowest gate
+    measurement.
+
+[ ] WTS-14  Show project scope and proof  (5-9 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/commercial-municipal-tree-care-wichita-ks/
+  https://wichita-treeservice.com/demolition-wichita-ks/
+  https://wichita-treeservice.com/grapple-truck-debris-hauling-wichita-ks/
+  https://wichita-treeservice.com/disaster-relief-storm-debris-removal/
+  https://wichita-treeservice.com/utility-vegetation-management-wichita-ks/
+
+  Finding  Commercial and municipal projects share a page. Winfield and storm
+    projects provide starting examples.
+  Fix  Add commercial and municipal jump links and a bid checklist. Show verified
+    Winfield duration and handoff, hauling pile examples, storm crew role and
+    volume, and utility work qualifications. Use approved records only.
+  Impact  Medium • More useful evidence for buyers comparing contractors.
+  Verify  Confirm every claim with operations. Verify bid links, sample scopes and
+    routing. Track inquiries containing location, work list and deadline.
+
+[ ] WTS-15  Route visitors by need  (2-4 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/tree-services-wichita-ks/
+  https://wichita-treeservice.com/
+  https://wichita-treeservice.com/storm-damage-tree-service-wichita-ks/
+  https://wichita-treeservice.com/plant-health-care-wichita-kansas/
+  https://wichita-treeservice.com/commercial-municipal-tree-care-wichita-ks/
+  https://wichita-treeservice.com/firewood-wichita-ks/
+
+  Finding  Home and the directory both list services.
+  Fix  Add four prominent directory links above the list for storm help, tree
+    diagnosis, project bids and yard products. Link to the relevant service or
+    product group. Preserve the complete list.
+  Impact  Test • Shorter route to the correct service.
+  Verify  Test all four paths by touch and keyboard. Compare time and wrong turns
+    for the same four tasks before and after.
+
+============================================================================
+P3 | Supporting pages (3-6 hours)
+============================================================================
+
+[ ] WTS-16  Check applicant flow  (2-4 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/apply/
+
+  Finding  The form asks about three jobs while the header promotes customer
+    actions.
+  Fix  Explain prerequisites and expected time above the form. Check whether
+    applicants with fewer jobs can proceed. If blocked, add a no-prior-job path
+    with matching server validation.
+  Impact  Test • Fewer avoidable application errors.
+  Verify  Use staging data for zero, one and three jobs. Check error focus,
+    preserved inputs and test inbox delivery without contacting real applicants.
+
+[ ] WTS-17  Add policy summaries  (1-2 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/privacy-policy/
+  https://wichita-treeservice.com/sms-terms-and-conditions/
+
+  Finding  Neither policy had a meta description.
+  Fix  Add unique descriptions summarizing data handling and SMS program terms
+    respectively. Link consent text to the SMS opt-out section. Have the owner
+    confirm wording against actual practice.
+  Impact  Low • Clearer previews and easier access to terms.
+  Verify  Inspect source for one description per URL. Verify the opt-out anchor on
+    mobile and check the effective dates against approved copy.
+
+============================================================================
+RELEASE | Final checks (3-5 hours)
+============================================================================
+
+[ ] WTS-18  Release regression check  (3-5 hours)
+----------------------------------------------------------------------------
+  Scope  All 28 pages in the URL list at the end.
+
+  Finding  Baseline across 28 URLs: 75 axe flags, one H1 per page, self-canonicals
+    and no horizontal overflow.
+  Fix  After each release purge affected caches. At final handoff rerun the URL
+    list, omitting any intentionally restricted route from public checks. Save
+    before and after reports and log remaining issues.
+  Impact  High • Catches regressions in shared templates and forms.
+  Verify  Check HTTP, title, canonical, H1 and overflow at 390 and 1440 px. Rerun
+    axe and manually test keyboard, zoom, menu and estimates. Expect 70 + 3 + 2
+    original flags cleared. Document exceptions.
+
+============================================================================
+ALL 28 AUDITED URLS | Tasks 09 and 18
+============================================================================
+https://wichita-treeservice.com/
+https://wichita-treeservice.com/wood-recycling-wichita-ks/
+https://wichita-treeservice.com/employee-equipment-rental-rates/
+https://wichita-treeservice.com/storm-damage-tree-service-wichita-ks/
+https://wichita-treeservice.com/photos-of-tree-trimming-wichita-ks/
+https://wichita-treeservice.com/tree-service-wichita-ks/
+https://wichita-treeservice.com/commercial-municipal-tree-care-wichita-ks/
+https://wichita-treeservice.com/demolition-wichita-ks/
+https://wichita-treeservice.com/grapple-truck-debris-hauling-wichita-ks/
+https://wichita-treeservice.com/disaster-relief-storm-debris-removal/
+https://wichita-treeservice.com/mulch-sales-wichita-ks/
+https://wichita-treeservice.com/utility-vegetation-management-wichita-ks/
+https://wichita-treeservice.com/land-clearing-wichita-ks/
+https://wichita-treeservice.com/contact-us/
+https://wichita-treeservice.com/firewood-wichita-ks/
+https://wichita-treeservice.com/stump-grinding-wichita-ks/
+https://wichita-treeservice.com/plant-health-care-wichita-kansas/
+https://wichita-treeservice.com/tree-service-photos-wichita-ks/
+https://wichita-treeservice.com/arborists-wichita-ks/
+https://wichita-treeservice.com/apply/
+https://wichita-treeservice.com/review3/
+https://wichita-treeservice.com/privacy-policy/
+https://wichita-treeservice.com/sms-terms-and-conditions/
+https://wichita-treeservice.com/review2/
+https://wichita-treeservice.com/review/
+https://wichita-treeservice.com/tree-removal/
+https://wichita-treeservice.com/tree-trimming-wichita-ks/
+https://wichita-treeservice.com/tree-services-wichita-ks/
