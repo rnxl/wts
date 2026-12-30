@@ -1,39 +1,207 @@
-Read the attached website audit and developer action plan.
-
-Implement every applicable fix in priority order, starting with P0.
-
-Requirements:
-- Preserve the existing branding and functionality.
-- Fix shared templates globally where possible.
-- Preserve existing URLs and SEO equity.
-- Do not fabricate credentials, pricing, reviews or project details.
-- Verify each fix against its acceptance criteria.
-- Test desktop and mobile layouts.
-- Run accessibility and performance tests.
-- Work in staging and create a backup before changes.
-- Do not deploy to production without my approval.
-
-Continue until every task is completed or genuinely blocked.
-
-Return a checklist showing completed fixes, changed files,
-verification results and remaining blockers.
-
-============================================================================
-
-WICHITA TREE SERVICE | DEVELOPER ACTION PLAN
+WICHITA TREE SERVICE | FULL DEVELOPER PLAN
 https://wichita-treeservice.com/
-Based on the December 29, 2026 audit of 28 public pages.
-
-17 tasks | 41-78 developer hours including final checks
-Start with tasks 01-02. Run task 17 before release, even if other work waits.
-Mark each task [x] after verification.
-
-Estimates assume CMS access, staging and approved content. They exclude new
-photography, approval delays, analytics setup and major performance work.
-Expected impacts are estimates. Confirm findings against the current site.
+Public pages checked December 29, 2026 | 25 pages in scope
+24 tasks | 8 security and privacy checks plus 16 website tasks
 
 ============================================================================
-P0 | Immediate fixes (4-7 hours)
+INSTRUCTIONS FOR THE IMPLEMENTING DEVELOPER OR AI
+============================================================================
+Start with SEC-01 and SEC-02. Verify existing controls before changing them.
+Mark working controls as verified and leave them in place. Work only on the
+items below. Preserve unrelated pages, buttons, destinations and scripts.
+
+Use authorized settings and staging only. Back up before changes. Use fictional
+records, a test inbox and disabled outbound messaging. Never paste personal
+records, credentials or backup contents into a report. Obtain owner approval
+before production deployment, account changes, data deletion or public policy
+changes. If access is unavailable, record the exact missing access and continue
+with independent work.
+
+Return each ID with status (verified, fixed in staging, blocked, or deferred),
+evidence, changed files or settings, remaining owner decisions and rollback
+steps. Do not mark an item done on the strength of public page text alone.
+
+Public findings describe what visitors can see. Private control checks are
+unverified until confirmed by the administrator. No forms were submitted,
+no accounts accessed and no backend security tests performed in this pass.
+Hours assume existing services, access and approved content. They exclude
+approval delays, new infrastructure and major software replacements.
+
+EFFORT AND SEQUENCE
+Security and privacy    15-35 hours
+Website work            35-65 hours
+Total                   50-100 hours
+
+Finish SEC-01 to SEC-03 first. Then prioritize SEC-04 and SEC-05.
+Run WTS-17 before any approved release. Ticket numbers match the earlier
+website plan. SEC-06 replaces WTS-06 so employee pricing is counted once.
+
+============================================================================
+P0 | Verify first (5-12 hours)
+============================================================================
+
+[ ] SEC-01  Protect administrator access  (1-3 hours)
+----------------------------------------------------------------------------
+  Scope    WordPress, hosting, DNS and the recovery mailbox
+
+  Evidence  Admin settings are private. MFA enrollment and current roles are
+    unverified.
+  Action    Check account ownership and multifactor authentication (MFA)
+    coverage in the authorized consoles. Use individual accounts with only
+    required permissions. Have the owner confirm recovery access before
+    enforcing MFA. List unnecessary privileges for approval. Never lock out the
+    sole owner.
+  Impact    Reduces the chance that one compromised password gives control of
+    the site.
+  Verify    Record the number of privileged accounts and how many require MFA
+    per service. Confirm the sign-in and recovery process using an approved
+    test account. Never put secrets or recovery codes in the report.
+
+[ ] SEC-02  Prove the site can be restored  (2-4 hours)
+----------------------------------------------------------------------------
+  Scope    Hosting and backup service for the entire site
+
+  Evidence  Backup scope, frequency and restore history are unknown.
+  Action    Before code changes, confirm a current protected backup of both
+    database and files plus a separate copy outside the live hosting account.
+    Document the schedule and owner. Restore to an isolated environment with
+    outbound messages disabled. Use sanitized data for development.
+  Impact    Limits downtime and loss of inquiries if an update fails.
+  Verify    Record the backup timestamp and restore duration. Check that a
+    page, an image, sign-in and the forms load from the restored copy. A
+    successful backup notification alone does not complete this task.
+
+[ ] SEC-03  Check update coverage  (2-5 hours)
+----------------------------------------------------------------------------
+  Scope    WordPress core, active theme, plugins and supported hosting runtime
+
+  Evidence  No installed versions or update status were verified from the
+    public site.
+  Action    Use the authorized dashboard and hosting records. Record supported
+    versions and pending updates. After SEC-02, apply needed updates in staging
+    in small groups. Confirm an owner for future updates. Flag unused
+    components for owner approval before removal.
+  Impact    Keeps supported software current while limiting disruption.
+  Verify    Compare before and after records. Confirm the dashboard,
+    navigation, images, estimate dialog, full form and application still work.
+    List deferred updates, owners and rollback steps.
+
+============================================================================
+P1 | Protect personal data and clarify access (8-19 hours)
+============================================================================
+
+[ ] SEC-04  Keep customer photos private  (3-7 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/contact-us/
+  https://wichita-treeservice.com/
+
+  Evidence  The contact form offers up to three job photos alongside a name,
+    phone and property address. Customers can also email photos. A file picker
+    appears in the shared estimate form. Storage and processing are unknown.
+  Action    Check both form handlers. Enforce the three-image limit and
+    documented size limits on the server. Allow only supported images, validate
+    decoded content, assign server-generated names and keep originals in
+    private storage. Restrict access to assigned staff. Include emailed copies
+    in the retention policy.
+  Impact    Reduces unnecessary sharing of home photos and address details.
+  Verify    Use synthetic image fixtures and a test inbox in staging. Confirm
+    zero and three valid photos work, a fourth is refused with a clear message,
+    and staff can view only permitted records. Verify the configured access
+    policy and that no public gallery entry is created.
+
+[ ] SEC-05  Separate hiring and estimate records  (2-5 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/apply/
+  https://wichita-treeservice.com/contact-us/
+  https://wichita-treeservice.com/privacy-policy/
+
+  Evidence  The application collects contact details, qualifications and
+    previous employers. The estimate form collects job details. Recipient
+    lists, exports and retention are unverified.
+  Action    Map both paths from submission to inbox, database, external
+    providers and exports. Restrict applications to hiring staff and estimates
+    to assigned office staff. Minimize notification content. Obtain an
+    owner-approved retention and disposal rule for each channel. Do not delete
+    real records as part of testing.
+  Impact    Limits who receives personal data and reduces unnecessary copies.
+  Verify    Submit a fictional applicant and a fictional estimate to separate
+    staging destinations. Check recipient rules, role permissions, notification
+    content and expiry of test records. Confirm no real emails or texts were
+    sent.
+
+[ ] SEC-06  Decide whether employee pricing is public  (1-3 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/employee-equipment-rental-rates/
+
+  Evidence  The employee equipment schedule is publicly readable and appears in
+    the sitemap. Its intended audience is an owner decision.
+  Action    If public by design, preserve access and label the audience clearly
+    in the title and description. If private, use existing staff authorization,
+    exclude the page from public caches, menus and sitemap, and clear stale
+    cached copies at approved release. Removing a search listing alone does not
+    restrict access.
+  Impact    Prevents unintended disclosure if the business treats these prices
+    as internal.
+  Verify    Record the owner decision. For internal use verify the staging
+    staff role sees the schedule and public visitors see no rates. For public
+    use confirm the visible label and search description. Quote any new login
+    system separately.
+
+[ ] SEC-07  Explain data use before collection  (2-4 hours)
+----------------------------------------------------------------------------
+  https://wichita-treeservice.com/contact-us/
+  https://wichita-treeservice.com/apply/
+  https://wichita-treeservice.com/privacy-policy/
+  https://wichita-treeservice.com/sms-terms-and-conditions/
+
+  Evidence  The estimate privacy link follows the submit button. The
+    application places its notice above submission. The policy describes
+    retention generally. SMS terms specify express opt-in and STOP. Actual
+    marketing enrollment is unknown.
+  Action    Move the estimate notice before submission in both layouts. Keep
+    the applicant notice and first-job option. Confirm how photos, hiring data
+    and phone-assistant inquiries are handled. Draft plain-language policy text
+    from confirmed facts. Keep marketing consent separate from the required
+    phone field.
+  Impact    Helps people understand what happens to their details before
+    sending them.
+  Verify    Check reading order and policy links on mobile and desktop. In a
+    test environment with messaging disabled, confirm an ordinary inquiry does
+    not trigger marketing enrollment. Check the documented consent and opt-out
+    behavior with the provider sandbox.
+
+============================================================================
+P2 | Monitoring (2-4 hours)
+============================================================================
+
+[ ] SEC-08  Make alerts useful without collecting form contents  (2-4 hours)
+----------------------------------------------------------------------------
+  Scope    Hosting, WordPress and form delivery logs
+
+  Evidence  Logging, alert recipients and existing traffic controls were not
+    visible in the public audit.
+  Action    Confirm an owner for alerts about administrator changes, failed
+    backups and failed form deliveries. Log event type, time and a record ID
+    instead of complete submissions, photos or credentials. Check managed
+    traffic controls with the host before adding overlapping tools.
+  Impact    Helps staff notice account changes and lost inquiries without
+    duplicating private records.
+  Verify    Use a built-in test notification in staging. Confirm delivery to
+    the designated test destination and check that the event contains no
+    personal data. Record the escalation contact and response steps.
+
+============================================================================
+WEBSITE TASKS | Public-page findings
+============================================================================
+
+The page list follows the in-scope sitemap. Edge loaded the pages at
+390 x 844 and resized to 1440 x 900. The mobile axe-core 4.14.1 check
+covered the initial page state using WCAG 2 A/AA, 2.1 AA and 2.2 AA tags.
+Counts are rule flags, not a certification. Performance and business
+outcomes need separate measurement. Verify content with the owner.
+
+============================================================================
+Accessibility, estimate routing and storm guidance (9-17 hours)
 ============================================================================
 
 [ ] WTS-01  Underline inline links  (3-5 hours)
@@ -77,10 +245,6 @@ P0 | Immediate fixes (4-7 hours)
   Verify  Inspect removal, trimming and grinding links in every state. Measure at
     least 4.5:1 against white and rerun axe for zero color-contrast flags.
 
-============================================================================
-P1 | High priority (12-26 hours)
-============================================================================
-
 [ ] WTS-03  Name image links  (1-2 hours)
 ----------------------------------------------------------------------------
   https://wichita-treeservice.com/tree-service-wichita-ks/
@@ -94,7 +258,7 @@ P1 | High priority (12-26 hours)
   Verify  Tab to each image. Confirm a descriptive spoken link name and working
     destination, or no tab stop for a static image. Require zero link-name flags.
 
-[ ] WTS-04  Preserve requested service  (4-8 hours)
+[ ] WTS-04  Keep the service consistent in both forms  (3-6 hours)
 ----------------------------------------------------------------------------
   https://wichita-treeservice.com/contact-us/
   https://wichita-treeservice.com/storm-damage-tree-service-wichita-ks/
@@ -106,16 +270,21 @@ P1 | High priority (12-26 hours)
   https://wichita-treeservice.com/wood-recycling-wichita-ks/
   https://wichita-treeservice.com/tree-services-wichita-ks/
 
-  Finding  The generic list omits several services. Five source pages pass
-    wts_service values.
-  Fix  Add missing options to both estimate forms and server validation. Map
-    emergency to Storm damage, demolition to Demolition, disaster to Disaster
-    relief, utility to Utility vegetation management and firewood to Firewood. Add
-    mulch and recycling choices. Preserve edits on errors.
-  Impact  High • Fewer ambiguous requests and less manual sorting.
-  Verify  On staging follow every source CTA. Check dialog and direct contact URL,
-    including invalid values. Send synthetic requests to a test inbox. Verify
-    selected service in received records and after a validation error.
+  Finding  In the 390 px session, Disaster Relief opened Storm damage. Utility
+    opened Commercial or municipal work. The inline form omits Disaster relief,
+    Utility vegetation management and Demolition. The dialog offers all three.
+    Demolition, Storm damage and Firewood selected correctly on their tested
+    paths.
+  Fix      Confirm whether the two broader categories are intentional. Preserve
+    the precise service in the visible choice and submitted record, mapping to
+    a broader office queue only if approved. Share one list between inline and
+    dialog forms. Include disaster, utility, demolition, emergency and
+    firewood. Confirm whether mulch and recycling accept online requests.
+  Impact   High. Staff can see the service the customer chose even if several
+    services share one office queue.
+  Verify   Follow each service link with and without the dialog on staging.
+    Check the selected label and test inbox record, including after an error.
+    Preserve customer edits. Test desktop and mobile. No live submission.
 
 [ ] WTS-05  Move urgent guidance up  (1-2 hours)
 ----------------------------------------------------------------------------
@@ -130,20 +299,9 @@ P1 | High priority (12-26 hours)
   Verify  At 320 and 390 px check visual and reading order, verify the telephone
     link destination, and confirm the notice stays readable at 200% zoom.
 
-[ ] WTS-06  Confirm employee page access  (1-4 hours)
-----------------------------------------------------------------------------
-  https://wichita-treeservice.com/employee-equipment-rental-rates/
-
-  Finding  Employee rates are public and in the sitemap. Intended visibility is
-    unknown.
-  Fix  Ask the owner to choose. Internal only: use existing employee
-    authentication, exclude from public caches, navigation and sitemap, and purge
-    cached copies. Public: retain access and label title and description as
-    employee-only rates.
-  Impact  Conditional • Avoids exposing internal pricing or confusing customers.
-  Verify  Internal: signed-out requests must never contain rates, including cached
-    HTML. Verify employee access and sitemap removal. Public: check the approved
-    snippet and signed-out page.
+============================================================================
+Archive and mobile navigation (2-5 hours)
+============================================================================
 
 [ ] WTS-07  Repair archive captions  (1-2 hours)
 ----------------------------------------------------------------------------
@@ -155,25 +313,27 @@ P1 | High priority (12-26 hours)
     Replace the insurance joke and incorrect wording with factual descriptions.
     Link to current pruning services.
   Impact  Medium • Clearer search intent and a more professional first impression.
-  Verify  Review every caption against its image. Search rendered text for the old
+  Verify  Check every caption against its image. Search rendered text for the old
     phrases. Confirm the pruning link reaches the current page.
 
-[ ] WTS-08  Standardize mobile header  (4-8 hours)
+[ ] WTS-08  Verify mobile navigation and touch controls  (1-3 hours)
 ----------------------------------------------------------------------------
-  Scope  All 28 pages in the URL list at the end.
+  Scope    All 25 pages in the URL index
 
-  Finding  Home and Removal show the menu on opposite sides. Some inline price
-    links are 17 px tall. No axe target-size flags.
-  Fix  Use one menu position and consistent focus order. Aim for 44 × 44 px hit
-    areas on standalone controls. Test replacing the header review button with
-    Call while retaining footer reviews. Leave inline links in normal text flow.
-  Impact  Test • Easier navigation and potentially more qualified contacts.
-  Verify  At 320, 390, 768 and 1440 px check menu, carousel, dialog close and
-    badge overlap. Verify keyboard return on close. Compare qualified leads per
-    mobile visit before rolling out the CTA test.
+  Finding  The latest 390 px captures show the menu on the left on both Home
+    and Removal. The earlier difference did not recur. No target-size rule
+    failures appeared in this pass.
+  Fix      Keep existing header actions and destinations intact. Check only the
+    menu, carousel, estimate dialog and photo viewer. If controls overlap or
+    are hard to use, correct spacing and focus order for the affected controls.
+    Aim for 44 by 44 CSS pixels for standalone controls.
+  Impact   Prevents accidental taps and avoidable keyboard traps.
+  Verify   At 320, 390, 768 and 1440 px, check that each tested control can be
+    reached and used, focus returns after closing, and the lower corner badge
+    does not hide a form control. Leave passing controls alone.
 
 ============================================================================
-P2 | Improvements (19-34 hours)
+Performance, search and service content (19-34 hours)
 ============================================================================
 
 [ ] WTS-09  Profile page speed first  (3-5 hours)
@@ -204,9 +364,9 @@ P2 | Improvements (19-34 hours)
     credentials appear separately.
   Fix  Keep a single descriptive H1 on each service page. Replace repetition with
     a verified acreage and finish example on Clearing and a symptom, assessment
-    and outcome on Plant Health. Link the actual reviewer to the team profile.
+    and outcome on Plant Health. Link the actual arborist to the team profile.
   Impact  Medium • Faster scanning and clearer expert attribution.
-  Verify  Check the heading outline, service links and reviewer approval. Confirm
+  Verify  Check the heading outline, service links and arborist approval. Confirm
     every quantity and outcome against a job record.
 
 [ ] WTS-11  Make pricing easy to cite  (4-7 hours)
@@ -281,21 +441,24 @@ P2 | Improvements (19-34 hours)
     for the same four tasks before and after.
 
 ============================================================================
-P3 | Supporting pages (3-6 hours)
+Supporting pages (2-4 hours)
 ============================================================================
 
-[ ] WTS-15  Check applicant flow  (2-4 hours)
+[ ] WTS-15  Verify the first-job path  (1-2 hours)
 ----------------------------------------------------------------------------
   https://wichita-treeservice.com/apply/
 
-  Finding  The form asks about three jobs while the header promotes customer
-    actions.
-  Fix  Explain prerequisites and expected time above the form. Check whether
-    applicants with fewer jobs can proceed. If blocked, add a no-prior-job path
-    with matching server validation.
-  Impact  Test • Fewer avoidable application errors.
-  Verify  Use staging data for zero, one and three jobs. Check error focus,
-    preserved inputs and test inbox delivery without contacting real applicants.
+  Finding  The application already offers a first-job option and allows fewer
+    than three employers. Its opening sentence still asks for the last three
+    jobs.
+  Fix      Preserve the first-job option and privacy reminder. Change the intro
+    to “Tell us when you can start and list up to three previous jobs. First
+    job? Select the first-job option below.” Only change validation if testing
+    confirms a problem.
+  Impact   Reduces uncertainty for first-time applicants.
+  Verify   Use fictional records with zero, one and three prior jobs in
+    staging. Confirm that blank optional jobs do not block submission and the
+    error summary leads to the right field. Reuse SEC-05 test data.
 
 [ ] WTS-16  Add policy summaries  (1-2 hours)
 ----------------------------------------------------------------------------
@@ -306,30 +469,34 @@ P3 | Supporting pages (3-6 hours)
   Fix  Add unique descriptions summarizing data handling and SMS program terms
     respectively. Link consent text to the SMS opt-out section. Have the owner
     confirm wording against actual practice.
-  Impact  Low • Clearer previews and easier access to terms.
+  Impact  Low • Clearer snippets and easier access to terms.
   Verify  Inspect source for one description per URL. Verify the opt-out anchor on
     mobile and check the effective dates against approved copy.
 
 ============================================================================
-RELEASE | Final checks (3-5 hours)
+Release checks (3-5 hours)
 ============================================================================
 
-[ ] WTS-17  Release regression check  (3-5 hours)
+[ ] WTS-17  Final checks before release  (3-5 hours)
 ----------------------------------------------------------------------------
-  Scope  All 28 pages in the URL list at the end.
+  Scope    All 25 pages in the URL index
 
-  Finding  Baseline across 28 URLs: 75 axe flags, one H1 per page, self-canonicals
-    and no horizontal overflow.
-  Fix  After each release purge affected caches. At final handoff rerun the URL
-    list, omitting any intentionally restricted route from public checks. Save
-    before and after reports and log remaining issues.
-  Impact  High • Catches regressions in shared templates and forms.
-  Verify  Check HTTP, title, canonical, H1 and overflow at 390 and 1440 px. Rerun
-    axe and manually test keyboard, zoom, menu and estimates. Expect 70 + 3 + 2
-    original flags cleared. Document exceptions.
+  Finding  All 25 in-scope URLs returned 200 with one H1 each, unique titles,
+    matching canonicals and no horizontal overflow at 390 or 1440 px. Initial
+    mobile axe results totaled 75 flags on 18 pages.
+  Fix      Check the URL index in staging. Where a route is deliberately
+    private under SEC-06, use the agreed access result. Save a short comparison
+    with the baseline. Confirm any owner decisions and rollback steps before
+    suggesting deployment.
+  Impact   Detects broken page templates, lost form selections and regressions
+    before release.
+  Verify   Rerun axe and check keyboard use, zoom and both viewport widths.
+    Confirm the original 70 inline-link, three contrast and two unnamed-link
+    flags have cleared or record exceptions. Verify estimate and hiring flows
+    with test records only. No production release without approval.
 
 ============================================================================
-ALL 28 AUDITED URLS | Tasks 08 and 17
+25 IN-SCOPE URLS | WTS-08 and WTS-17
 ============================================================================
 https://wichita-treeservice.com/
 https://wichita-treeservice.com/wood-recycling-wichita-ks/
@@ -351,11 +518,19 @@ https://wichita-treeservice.com/plant-health-care-wichita-kansas/
 https://wichita-treeservice.com/tree-service-photos-wichita-ks/
 https://wichita-treeservice.com/arborists-wichita-ks/
 https://wichita-treeservice.com/apply/
-https://wichita-treeservice.com/review3/
 https://wichita-treeservice.com/privacy-policy/
 https://wichita-treeservice.com/sms-terms-and-conditions/
-https://wichita-treeservice.com/review2/
-https://wichita-treeservice.com/review/
 https://wichita-treeservice.com/tree-removal/
 https://wichita-treeservice.com/tree-trimming-wichita-ks/
 https://wichita-treeservice.com/tree-services-wichita-ks/
+
+SECURITY REFERENCES
+WordPress hardening and backups
+https://developer.wordpress.org/advanced-administration/security/hardening/
+https://developer.wordpress.org/advanced-administration/security/backup/
+OWASP file handling, authorization and logging
+https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+FTC business guidance on personal information
+https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business
